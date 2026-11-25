@@ -116,7 +116,7 @@ Module.register('MMM-CalendarExt3Journal', {
     this.sendSocketNotification('CX3J_REGISTER', { identifier: this.identifier })
 
     let _moduleLoaded = new Promise((resolve, reject) => {
-      import('/' + this.file('CX3_Shared/CX3_shared.mjs')).then((m) => {
+      import('/' + this.file('CX3_Shared/CX3_shared.js')).then((m) => {
         this.library = m
         if (this.config.useIconify) this.library.prepareIconify()
         resolve()
