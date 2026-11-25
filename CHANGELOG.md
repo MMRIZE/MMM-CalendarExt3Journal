@@ -2,6 +2,21 @@
 
 All notable changes to this project will be documented in this file. See [commit-and-tag-version](https://github.com/absolute-version/commit-and-tag-version) for commit guidelines.
 
+## [2.1.0](https://github.com/MMRIZE/MMM-CalendarExt3Journal/compare/v2.0.3...v2.1.0) (2026-11-25)
+
+### Added
+
+* add config schema ([8ffc971](https://github.com/MMRIZE/MMM-CalendarExt3Journal/commit/8ffc971f7fdad7eec45718a6a0d987921354ea44))
+
+### Fixed
+
+* adapt to CX3_Shared v1.2.3 ([952547a](https://github.com/MMRIZE/MMM-CalendarExt3Journal/commit/952547a05a6114a3512eca117c74ca8bf8e54ed6))
+* **layout:** keep short events readable ([042c17d](https://github.com/MMRIZE/MMM-CalendarExt3Journal/commit/042c17ddae2982cb48be85d16e37ee8146ec0c2e)), references [#25](https://github.com/MMRIZE/MMM-CalendarExt3Journal/issues/25)
+
+### Chores
+
+* update devDependencies ([65c160b](https://github.com/MMRIZE/MMM-CalendarExt3Journal/commit/65c160b9e50b5433deefec7ede5189ea470d086d))
+
 ## [2.0.3](https://github.com/MMRIZE/MMM-CalendarExt3Journal/compare/v2.0.2...v2.0.3) (2026-05-02)
 
 
