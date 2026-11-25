@@ -36,6 +36,7 @@ Module.register('MMM-CalendarExt3Journal', {
     eventTransformer: null,
     preProcessor: null,
     useSymbol: true,
+    eventMinDuration: 30,
     // If overlapping lanes in a connected group exceed this value,
     // fallback to compact offset rendering for that group.
     maxLaneThreshold: 3,
@@ -88,7 +89,7 @@ Module.register('MMM-CalendarExt3Journal', {
     this.config.locale = Intl.getCanonicalLocales(this.config.locale ?? globalThis.config?.language)?.[0] ?? 'en-US'
     this.config.instanceId = this.config?.instanceId ?? this.identifier
     this.config.hourLength = Math.ceil((this.config.hourLength <= 1) ? 6 : this.config.hourLength)
-    this.normalizeOverlapConfig(this.config)
+    this.normalizeLayoutConfig(this.config)
     this._ready = false
     if (this.config.staticWeek) {
       this.config.days = 7
@@ -169,7 +170,7 @@ Module.register('MMM-CalendarExt3Journal', {
 
     if (notification === 'CX3J_CONFIG') {
       this.activeConfig = { ...this.activeConfig, ...payload }
-      this.normalizeOverlapConfig(this.activeConfig)
+      this.normalizeLayoutConfig(this.activeConfig)
       this.updateView({ ...this.activeConfig })
     }
 
@@ -184,7 +185,9 @@ Module.register('MMM-CalendarExt3Journal', {
     this.updateView(options)
   },
 
-  normalizeOverlapConfig: function (targetConfig) {
+  normalizeLayoutConfig: function (targetConfig) {
+    const eventMinDuration = Number(targetConfig.eventMinDuration)
+    targetConfig.eventMinDuration = Number.isFinite(eventMinDuration) && eventMinDuration >= 0 ? eventMinDuration : 30
     const maxLaneThreshold = Number.parseInt(targetConfig.maxLaneThreshold, 10)
     targetConfig.maxLaneThreshold = Number.isFinite(maxLaneThreshold) && maxLaneThreshold >= 0 ? maxLaneThreshold : 3
   },
@@ -432,7 +435,7 @@ Module.register('MMM-CalendarExt3Journal', {
       if (!cell) continue
 
       let cellDate = new Date(matchedPeriod)
-      let height = event.vDuration / (1000 * 60 * 30)
+      let height = event.vDisplayDuration / (1000 * 60 * 30)
       let eDom = renderEventJournal(event, options, cellDate)
       eDom.classList.add('single')
       eDom.style.setProperty('--eventHeight', height)
@@ -538,6 +541,12 @@ Module.register('MMM-CalendarExt3Journal', {
           event.vEndDate = event.endDate
         }
         event.vDuration = +event.vEndDate - +event.vStartDate
+        const minimumDuration = options.eventMinDuration * 1000 * 60
+        event.vDisplayEndDate = Math.min(
+          rangeEnd.valueOf(),
+          Math.max(+event.vEndDate, +event.vStartDate + minimumDuration),
+        )
+        event.vDisplayDuration = event.vDisplayEndDate - event.vStartDate
         event.intersect = 0
         singleRanged.push({ ...event })
       })
@@ -551,7 +560,7 @@ Module.register('MMM-CalendarExt3Journal', {
       })
 
       function overlaps(ev1, ev2) {
-        return ev1.vEndDate > ev2.vStartDate && ev1.vStartDate < ev2.vEndDate
+        return ev1.vDisplayEndDate > ev2.vStartDate && ev1.vStartDate < ev2.vDisplayEndDate
       }
 
       if (singleRanged.length) {
@@ -593,7 +602,7 @@ Module.register('MMM-CalendarExt3Journal', {
           let writePos = 0
           for (let readPos = 0; readPos < activeEvents.length; readPos++) {
             const activeIdx = activeEvents[readPos]
-            if (singleRanged[activeIdx].vEndDate > event.vStartDate) {
+            if (singleRanged[activeIdx].vDisplayEndDate > event.vStartDate) {
               // Still overlapping with current event
               union(idx, activeIdx)
               activeEvents[writePos++] = activeIdx
@@ -627,9 +636,9 @@ Module.register('MMM-CalendarExt3Journal', {
           for (let i = 0; i < idx; i++) {
             const other = singleRanged[i]
             // Skip if other event ended before this one started
-            if (other.vEndDate <= event.vStartDate) continue
+            if (other.vDisplayEndDate <= event.vStartDate) continue
             // Skip if this event ended before other started (shouldn't happen with our sort)
-            if (event.vEndDate <= other.vStartDate) break
+            if (event.vDisplayEndDate <= other.vStartDate) break
             event.intersect++
           }
         }

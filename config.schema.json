@@ -108,6 +108,11 @@
       "type": "boolean",
       "description": "Display calendar event symbols"
     },
+    "eventMinDuration": {
+      "type": "number",
+      "minimum": 0,
+      "description": "Minimum displayed duration of timed events in minutes; 0 disables the minimum"
+    },
     "maxLaneThreshold": {
       "type": "integer",
       "minimum": 0,

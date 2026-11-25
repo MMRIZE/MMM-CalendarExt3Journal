@@ -116,6 +116,7 @@ All the properties are omittable, and if omitted, a default value will be applie
 |`refreshInterval`| 600000 | (ms) refresh view by force if you need it. |
 |`animationSpeed` | 1000 | (ms) Refreshing the view smoothly. |
 |`useSymbol` | true | Whether to show font-awesome symbold instead of simple dot icon. |
+|`eventMinDuration` | 30 | Minimum displayed duration of timed events in minutes. The real start and end times stay unchanged, while the visual height and overlap layout use at least this duration. Set to `0` to disable the minimum. |
 |`maxLaneThreshold` | 3 | Maximum lane count per connected overlap group before falling back to compact offset rendering. If lane count is greater than this value, that group is shown in offset mode. `0` means always offset, very high values mean almost always lanes. |
 |`useIconify` | false | If set `true`, You can use `iconify-icon` instead of `fontawesome`. |
 |`weekends` | (auto-filled by locale) |(Array of day order). e.g. `weekends: [1, 3]` means Monday and Wednesday would be regarded as weekends. Usually you don't have to set this value. <br> **Auto-filled by locale unless you set manually.** |

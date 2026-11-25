@@ -22,18 +22,32 @@ require('../../MMM-CalendarExt3Journal.js')
 
 const moduleDef = registeredModule
 
-test('normalizeOverlapConfig clamps invalid maxLaneThreshold to default', () => {
+test('normalizeLayoutConfig clamps invalid maxLaneThreshold to default', () => {
   const cfg1 = { maxLaneThreshold: -1 }
   const cfg2 = { maxLaneThreshold: 'abc' }
   const cfg3 = { maxLaneThreshold: '4' }
 
-  moduleDef.normalizeOverlapConfig(cfg1)
-  moduleDef.normalizeOverlapConfig(cfg2)
-  moduleDef.normalizeOverlapConfig(cfg3)
+  moduleDef.normalizeLayoutConfig(cfg1)
+  moduleDef.normalizeLayoutConfig(cfg2)
+  moduleDef.normalizeLayoutConfig(cfg3)
 
   assert.equal(cfg1.maxLaneThreshold, 3)
   assert.equal(cfg2.maxLaneThreshold, 3)
   assert.equal(cfg3.maxLaneThreshold, 4)
+})
+
+test('normalizeLayoutConfig normalizes eventMinDuration', () => {
+  const invalid = { eventMinDuration: -1 }
+  const numericString = { eventMinDuration: '15' }
+  const disabled = { eventMinDuration: 0 }
+
+  moduleDef.normalizeLayoutConfig(invalid)
+  moduleDef.normalizeLayoutConfig(numericString)
+  moduleDef.normalizeLayoutConfig(disabled)
+
+  assert.equal(invalid.eventMinDuration, 30)
+  assert.equal(numericString.eventMinDuration, 15)
+  assert.equal(disabled.eventMinDuration, 0)
 })
 
 test('fetch stores deep-cloned payload and updates view', () => {

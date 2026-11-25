@@ -202,7 +202,7 @@
       left: var(--eventLeft, calc(var(--intersect) * 10px));
       right: var(--eventRight, 5px);
       border-radius: 5px;
-      height: max(calc((100% + var(--borderSize)) * var(--eventHeight)), 20%);
+      height: calc((100% + var(--borderSize)) * var(--eventHeight));
       z-index: 2;
       padding: 2px 5px;
       border: 1px solid color-mix(in hsl, var(--calendarColor), white);
