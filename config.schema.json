@@ -1,0 +1,146 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "height": {
+      "type": "string",
+      "description": "CSS height of the module"
+    },
+    "width": {
+      "type": "string",
+      "description": "CSS width of the module"
+    },
+    "instanceId": {
+      "type": ["string", "null"],
+      "description": "Unique identifier for a module instance"
+    },
+    "locale": {
+      "type": ["string", "null"],
+      "description": "Locale used for date and time formatting"
+    },
+    "staticWeek": {
+      "type": "boolean",
+      "description": "Display a complete locale-aware week"
+    },
+    "dayIndex": {
+      "type": "integer",
+      "description": "Day offset at which the view starts"
+    },
+    "days": {
+      "type": "integer",
+      "minimum": 1,
+      "description": "Number of days displayed"
+    },
+    "staticTime": {
+      "type": "boolean",
+      "description": "Use a fixed time range instead of one relative to the current hour"
+    },
+    "beginHour": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 23,
+      "description": "Hour at which the displayed time range starts"
+    },
+    "hourLength": {
+      "type": "number",
+      "minimum": 1,
+      "description": "Duration of the displayed time range in hours"
+    },
+    "hourIndexOptions": {
+      "type": "object",
+      "additionalProperties": true,
+      "description": "Intl.DateTimeFormat options for hour indices"
+    },
+    "dateHeaderOptions": {
+      "type": "object",
+      "additionalProperties": true,
+      "description": "Intl.DateTimeFormat options for day headers"
+    },
+    "eventDateOptions": {
+      "type": "object",
+      "additionalProperties": true,
+      "description": "Intl.DateTimeFormat options for event dates"
+    },
+    "eventTimeOptions": {
+      "type": "object",
+      "additionalProperties": true,
+      "description": "Intl.DateTimeFormat options for event times"
+    },
+    "refreshInterval": {
+      "type": "integer",
+      "minimum": 0,
+      "description": "Interval in milliseconds for forced view refreshes"
+    },
+    "waitFetch": {
+      "type": "integer",
+      "minimum": 0,
+      "description": "Delay in milliseconds after the first calendar fetch"
+    },
+    "animationSpeed": {
+      "type": "integer",
+      "minimum": 0,
+      "description": "DOM update animation duration in milliseconds"
+    },
+    "animatedIn": {
+      "description": "Reserved animation callback or value"
+    },
+    "animatedOut": {
+      "description": "Reserved animation callback or value"
+    },
+    "calendarSet": {
+      "type": ["array", "null"],
+      "items": { "type": "string" },
+      "description": "Calendar names to display; null or an empty array includes all calendars"
+    },
+    "eventFilter": {
+      "description": "Callback that determines whether an event is displayed"
+    },
+    "eventSorter": {
+      "description": "Callback that sorts regularized events"
+    },
+    "eventTransformer": {
+      "description": "Callback that transforms a regularized event"
+    },
+    "preProcessor": {
+      "description": "Callback that adjusts or rejects raw calendar event data"
+    },
+    "useSymbol": {
+      "type": "boolean",
+      "description": "Display calendar event symbols"
+    },
+    "maxLaneThreshold": {
+      "type": "integer",
+      "minimum": 0,
+      "description": "Maximum overlap lanes before using compact offset rendering"
+    },
+    "notification": {
+      "type": "string",
+      "description": "Incoming notification containing calendar events"
+    },
+    "firstDayOfWeek": {
+      "type": ["integer", "null"],
+      "minimum": 0,
+      "maximum": 6,
+      "description": "First weekday, where Sunday is 0"
+    },
+    "minimalDaysOfNewYear": {
+      "type": ["integer", "null"],
+      "minimum": 1,
+      "maximum": 7,
+      "description": "Minimum days required in the first week of a year"
+    },
+    "weekends": {
+      "type": "array",
+      "items": {
+        "type": "integer",
+        "minimum": 0,
+        "maximum": 6
+      },
+      "description": "Weekdays treated as weekends, where Sunday is 0"
+    },
+    "useIconify": {
+      "type": "boolean",
+      "description": "Use Iconify symbols instead of Font Awesome symbols"
+    }
+  }
+}
