@@ -1,6 +1,6 @@
 {
   "name": "mmm-calendarext3journal",
-  "version": "2.1.0",
+  "version": "2.1.1",
   "type": "commonjs",
   "description": "Magic mirror module for presenting events as daily/weekly journal style.",
   "main": "MMM-CalendarExt3Journal.js",
