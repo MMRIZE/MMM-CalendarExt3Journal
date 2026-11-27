@@ -116,44 +116,32 @@ Module.register('MMM-CalendarExt3Journal', {
     this.refreshTimer = null
     this.sendSocketNotification('CX3J_REGISTER', { identifier: this.identifier })
 
-    let _moduleLoaded = new Promise((resolve, reject) => {
-      import(new URL(this.file('CX3_Shared/CX3_shared.js'), document.baseURI).href).then((m) => {
-        this.library = m
-        if (this.config.useIconify) this.library.prepareIconify()
-        resolve()
-      }).catch((err) => {
-        Log.error(err)
-        reject(err)
-      })
-    })
-
-    let _firstData = new Promise((resolve) => {
+    const _firstData = new Promise((resolve) => {
       this._receiveFirstData = resolve
     })
 
-    let _firstFetched = new Promise((resolve) => {
-      this._firstDataFetched = resolve
-    })
-
-    let _domCreated = new Promise((resolve) => {
+    const _domCreated = new Promise((resolve) => {
       this._domReady = resolve
     })
 
-    Promise.allSettled([_moduleLoaded, _firstData, _domCreated, _functionsRestored]).then((result) => {
-      this._ready = true
-      this.library.prepareMagic()
-      let { payload, sender } = result[1].value
-      this.fetch(payload, sender, this.activeConfig)
-      this._firstDataFetched()
-    })
-
-    Promise.allSettled([_firstFetched]).then(() => {
-      setTimeout(() => {
-        this.updateView({ ...this.activeConfig })
-      }, this.config.waitFetch)
-    })
+    void this.initialize({ _domCreated, _firstData, _functionsRestored })
   },
 
+  async initialize({ _domCreated, _firstData, _functionsRestored }) {
+    try {
+      this.library = await import(new URL(this.file('CX3_Shared/CX3_shared.js'), document.baseURI).href)
+      if (this.config.useIconify) this.library.prepareIconify()
+
+      const [, { payload, sender }] = await Promise.all([_domCreated, _firstData, _functionsRestored])
+      this.library.prepareMagic()
+      this._ready = true
+      this.fetch(payload, sender, this.activeConfig)
+      setTimeout(() => this.updateView({ ...this.activeConfig }), this.config.waitFetch)
+    }
+    catch (error) {
+      Log.error('[CX3J] Module initialization failed:', error)
+    }
+  },
 
   notificationReceived: function (notification, payload, sender) {
     if (notification === this.config.notification) {
@@ -161,7 +149,7 @@ Module.register('MMM-CalendarExt3Journal', {
         this._receiveFirstData({ payload, sender })
         this._receiveFirstData = null
       }
-      this.fetch(payload, sender, this.activeConfig)
+      if (this.library?.loaded) this.fetch(payload, sender, this.activeConfig)
     }
 
     if (notification === 'DOM_OBJECTS_CREATED') {
